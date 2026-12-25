@@ -417,11 +417,7 @@ module.exports = function(eleventyConfig) {
         } else if (widthAndMetaData.length > 0 && lastValue && lastValue.trim()) {
           const cleanAlt = widthAndMetaData.join("|").trim();
           tokens[idx].content = cleanAlt;
-          if (Array.isArray(tokens[idx].children)) {
-            tokens[idx].children = tokens[idx].children.map((child, ci) =>
-              ci === 0 && child.type === "text" ? { ...child, content: cleanAlt } : child
-            );
-          }
+          tokens[idx].children = [{ type: "text", tag: "", content: cleanAlt }];
         }
 
         return defaultImageRule(tokens, idx, options, env, self);

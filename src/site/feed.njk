@@ -13,9 +13,10 @@
   <updated>{{ collections.note | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
   <id>{{ meta.siteBaseUrl }}/</id>
   {%- for note in (collections.note | publishedPosts) -%}
+  {%- set noteCreated = note.data | postCreated -%}
   <entry>
     <title>{%- if note.data.title -%}{{ note.data.title }}{%- else -%}{{ note.fileSlug }}{%- endif -%}</title>
-    <updated>{%- if note.data.updated -%}{{ note.data.updated | dateToZulu }}{%- elseif note.data.created -%}{{ note.data.created | dateToZulu }}{%- else -%}{{ note.date | dateToRfc3339 }}{%- endif -%}</updated>
+    <updated>{%- if note.data.updated -%}{{ note.data.updated | dateToZulu }}{%- elseif noteCreated -%}{{ noteCreated | dateToZulu }}{%- else -%}{{ note.date | dateToRfc3339 }}{%- endif -%}</updated>
     <id>{{ meta.siteOrigin }}{{ note.url | url }}</id>
     <content type="html">{{- note.templateContent | hideDataview | taggify | link | resolveMdLinks(note.inputPath) | fixFeedUrls(meta.siteBaseUrl) | htmlToAbsoluteUrls(meta.siteBaseUrl + "/") | xmlSafe -}}</content>
     <link href="{{ meta.siteOrigin }}{{ note.url | url }}"/>

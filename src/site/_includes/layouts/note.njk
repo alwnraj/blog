@@ -29,6 +29,9 @@ permalink: "notes/{{ page.fileSlug | slugify }}/"
           <h1 data-note-icon="{% if noteIcon %}{{noteIcon}}{% else %}{{meta.noteIconsSettings.default}}{% endif %}">{% if title %}{{ title }}{% else %}{{ page.fileSlug }}{% endif %}</h1>
         {% endif %}
         <div class="header-meta">
+          {% if created %}
+            <time class="post-date" datetime="{{ created | isoDateShort }}">{{ created | formatPostDate }}</time>
+          {% endif %}
           {% if settings.dgShowTags === true and tags %}
             <div class="header-tags">
               {% for tag in tags %}

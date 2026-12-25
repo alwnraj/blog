@@ -30,18 +30,38 @@ function userEleventySetup(eleventyConfig) {
   // Serve standalone interactive HTML widgets placed in src/site/widgets/
   eleventyConfig.addPassthroughCopy("src/site/widgets");
 
-  // Sort published non-home notes newest-first by `created` (fallback to `date`)
+  // Sort published non-home notes newest-first by `created` (supporting Obsidian plugin's dg-note-properties)
   eleventyConfig.addFilter("publishedPosts", function (notes) {
+    const getCreated = (item) =>
+      item.data?.created ||
+      item.data?.["dg-note-properties"]?.created ||
+      item.data?.["dg-note-properties"]?.date ||
+      item.date ||
+      0;
+
     return (notes || [])
       .filter((item) => {
         const tags = item.data?.tags || [];
         return !tags.includes("gardenEntry") && !tags.includes("page") && !item.data?.hide;
       })
       .sort((a, b) => {
-        const da = new Date(a.data?.created || a.date || 0).getTime();
-        const db = new Date(b.data?.created || b.date || 0).getTime();
+        const da = new Date(getCreated(a)).getTime() || 0;
+        const db = new Date(getCreated(b)).getTime() || 0;
         return db - da;
       });
+  });
+
+  eleventyConfig.addFilter("postCreated", function (data) {
+    return (
+      data?.created ||
+      data?.["dg-note-properties"]?.created ||
+      data?.["dg-note-properties"]?.date ||
+      ""
+    );
+  });
+
+  eleventyConfig.addFilter("postDescription", function (data) {
+    return data?.description || data?.["dg-note-properties"]?.description || "";
   });
 
   eleventyConfig.addFilter("formatPostDate", function (val) {

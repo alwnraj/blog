@@ -13,6 +13,15 @@ const allSettings = [
 
 module.exports = {
   eleventyComputed: {
+    created: (data) =>
+      data.created ||
+      data["dg-note-properties"]?.created ||
+      data["dg-note-properties"]?.date ||
+      undefined,
+    description: (data) =>
+      data.description ||
+      data["dg-note-properties"]?.description ||
+      undefined,
     layout: (data) => {
       if (data.tags.indexOf("gardenEntry") != -1) {
         return "layouts/index.njk";
@@ -38,6 +47,9 @@ module.exports = {
       const noteSettings = {};
       allSettings.forEach((setting) => {
         let noteSetting = data[setting];
+        if (noteSetting === undefined && data["dg-note-properties"]) {
+          noteSetting = data["dg-note-properties"][setting];
+        }
         let globalSetting = process.env[setting];
 
         let settingValue =

@@ -181,6 +181,14 @@ body {
         line-height: 1.22;
     }
 
+    .post-date {
+        display: block;
+        margin: 0.25rem 0 0.6rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+    }
+
     /* Side-by-side multi-image rows */
     .image-row {
         display: grid;
