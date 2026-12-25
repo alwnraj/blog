@@ -1,0 +1,26 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import sceneImg from '../assets/scene.jpg';
+import { withBase } from '../config';
+---
+<Base title="About" description="About Alwin Rajkumar.">
+  <article>
+    <header><h1><a href={withBase('/about/')}>About</a></h1></header>
+    <p>
+      <Picture
+        src={sceneImg}
+        formats={['avif', 'webp']}
+        width={1600}
+        widths={[480, 800, 1200, 1600]}
+        sizes="(min-width: 58em) 44em, 92vw"
+        alt="Fiery orange sunset beneath dark clouds behind silhouetted trees and rooftops"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        quality={82}
+      />
+    </p>
+    <p>mentally, I’m here</p>
+  </article>
+</Base>
