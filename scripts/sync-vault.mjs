@@ -134,6 +134,10 @@ for (const note of published) {
   // Convert [[Note]] -> [[relPath|Label]] for Digital Garden's link filter
   content = content.replace(/(?<!!)\[\[([^\]]+)\]\]/g, (full, inner) => {
     const [rawTarget, label] = inner.split("|").map((s) => s.trim());
+    if (rawTarget.startsWith("#")) {
+      const display = label || rawTarget.slice(1);
+      return `[[${rawTarget}|${display}]]`;
+    }
     const [target, anchor] = rawTarget.split("#");
     const resolved = titleIndex.get(target.toLowerCase()) || target;
     const linkTarget = anchor ? `${resolved}#${anchor}` : resolved;

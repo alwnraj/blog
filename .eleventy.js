@@ -182,6 +182,17 @@ function computeAnchorAttributes(filePath, linkTitle) {
     headerLinkPath = `#${headerToId(header)}`;
   }
 
+  // Same-note heading wikilink: [[#Heading]] or [[#Heading|Label]]
+  if (!fileName && headerLinkPath) {
+    return {
+      attributes: {
+        "class": "toc-link",
+        "href": headerLinkPath,
+      },
+      innerHTML: linkTitle ? linkTitle : header,
+    };
+  }
+
   let noteIcon = process.env.NOTE_ICON_DEFAULT;
   const title = linkTitle ? linkTitle : fileName;
   let permalink = `/notes/${slugify(fileName)}`;
@@ -403,6 +414,14 @@ module.exports = function(eleventyConfig) {
               ci === 0 && child.type === "text" ? { ...child, content: fileName.trim() } : child
             );
           }
+        } else if (widthAndMetaData.length > 0 && lastValue && lastValue.trim()) {
+          const cleanAlt = widthAndMetaData.join("|").trim();
+          tokens[idx].content = cleanAlt;
+          if (Array.isArray(tokens[idx].children)) {
+            tokens[idx].children = tokens[idx].children.map((child, ci) =>
+              ci === 0 && child.type === "text" ? { ...child, content: cleanAlt } : child
+            );
+          }
         }
 
         return defaultImageRule(tokens, idx, options, env, self);
@@ -480,7 +499,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("link", function(str) {
     return (
       str &&
-      str.replace(/\[\[(.*?\|.*?)\]\]/g, function(match, p1) {
+      str.replace(/\[\[(#[^\[\]]+|.*?\|.*?)\]\]/g, function(match, p1) {
         //Check if it is an embedded excalidraw drawing or mathjax javascript
         if (p1.indexOf("],[") > -1 || p1.indexOf('"$"') > -1) {
           return match;

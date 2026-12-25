@@ -10,7 +10,7 @@
         "watch:sass": "sass --watch src/site/styles:dist/styles",
         "watch:eleventy": "cross-env ELEVENTY_ENV=dev eleventy --serve",
         "build:eleventy": "cross-env ELEVENTY_ENV=prod UV_THREADPOOL_SIZE=16 NODE_OPTIONS=--max-old-space-size=3072 eleventy",
-        "build:sass": "sass src/site/styles:dist/styles --style compressed",
+        "build:sass": "node scripts/build-styles.mjs",
         "get-theme": "node src/site/get-theme.js",
         "build": "npm-run-all get-theme --parallel build:*",
         "test": "vitest run --exclude \"src/plugins/!(dg-*)/**\""

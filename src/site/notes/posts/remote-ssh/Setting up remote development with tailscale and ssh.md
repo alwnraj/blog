@@ -12,9 +12,19 @@ tags:
   - linux
 ---
 
-This fall, I have a class called operating sytems that requires me to dual boot ubuntu w/ my mac. I already have a thinkpad that has ubuntu installed but I decided I could just ssh into the computer from my mac. I think this was a good way for me to understand ssh a little better.
+This fall, I have a class called operating systems that requires me to dual boot ubuntu w/ my mac. I already have a thinkpad that has ubuntu installed but I decided I could just ssh into the computer from my mac. I think this was a good way for me to understand ssh a little better.
 
 This guide documents the exact steps to set up a Mac (client) to SSH into a ThinkPad running Ubuntu (server) securely and reliably, even across different networks. It also covers keeping the Ubuntu laptop running with the lid closed and ensuring services survive reboots.
+
+> [!note]+ Table of Contents
+> 1. [[#1. Install SSH on Ubuntu|Install SSH on Ubuntu]]
+> 2. [[#2. Install Tailscale for Remote Access|Install Tailscale for Remote Access]]
+> 3. [[#3. Configure SSH Alias on macOS|Configure SSH Alias on macOS]]
+> 4. [[#4. VS Code Remote SSH Setup|VS Code Remote SSH Setup]]
+> 5. [[#5. Prevent Sleep When Lid is Closed|Prevent Sleep When Lid is Closed]]
+> 6. [[#6. Ensure Auto-Restart of Services After Reboot|Ensure Auto-Restart of Services After Reboot]]
+> 7. [[#7. Handling Power Loss / Shutdown|Handling Power Loss / Shutdown]]
+> 8. [[#Summary|Summary]]
 
 ## 1. Install SSH on Ubuntu
 
@@ -76,7 +86,7 @@ nano ~/.ssh/config
 
 Add:
 
-```
+```ini
 Host thinkpad
     HostName 100.x.y.z
     User ubuntu-username
@@ -109,7 +119,7 @@ sudo nano /etc/systemd/logind.conf
 
 Set/uncomment:
 
-```
+```ini
 HandleLidSwitch=ignore
 HandleLidSwitchDocked=ignore
 ```

@@ -1,7 +1,9 @@
 ---
 title: Autonomous flying w/ Crazyflie inside a mocap cage
 created: 2026-12-25T00:00:00.000Z
-description: 'Crazyflie, drone, figure 8'
+description: >-
+  Building an autonomous 3.16 m/s figure-eight controller for a Crazyflie 2.1
+  Brushless inside an OptiTrack mocap cage.
 dg-publish: true
 permalink: /notes/crazyflie-mocap-blog/
 tags:
@@ -23,6 +25,14 @@ That assumption died on contact with the hardware. Over the next several months 
 ![cf-aug10-autonomous-figure8-dark.png](/img/user/posts/crazyflie-mocap-blog/assets/cf-aug10-autonomous-figure8-dark.png)
 
 *Where the story lands: an actual August 10 autonomous mission recorded from OptiTrack. Blue is the measured mocap trail; dashed orange is the moving X/Y target; red is the aircraft back at origin after landing at `(-0.07, +0.02, +0.04) m`. (Original light Matplotlib PNGs are kept in `assets/original/`.)*
+
+> [!note]+ Table of Contents
+> 1. [[#1. Two very different ways to close the loop|Two very different ways to close the loop]]
+> 2. [[#2. Three lies the software told me before we ever hovered|Three lies the software told me before we ever hovered]]
+> 3. [[#3. You can't fix a bad takeoff with a smaller figure-eight|You can't fix a bad takeoff with a smaller figure-eight]]
+> 4. [[#4. From the first loop to 3.16 m/s|From the first loop to 3.16 m/s]]
+> 5. [[#5. One-button autonomy exposed every transition I used to fudge|One-button autonomy exposed every transition I used to fudge]]
+> 6. [[#6. What I'd do on Day 1 in a new mocap cage|What I'd do on Day 1 in a new mocap cage]]
 
 ---
 
@@ -55,6 +65,7 @@ Most tutorials push you straight toward the **onboard High-Level Commander**: st
 Our real breakthrough came when we switched to a **laptop-assisted outer loop**. The onboard STM32 kept doing what it is rock-solid at—high-rate attitude stabilization and motor mixing—while Python owned the outer X/Y, yaw, and altitude math and streamed raw `send_setpoint(roll, pitch, yawrate, thrust)` at 50 Hz. Every sign flip, velocity term, clamp, and state transition lived right where I could log and inspect it.
 
 > [!success]+ Architecture A — Laptop-assisted outer loop (what worked)
+>
 > ```mermaid
 > flowchart LR
 >   MC["Fresh Mocap<br/>x, y, z, yaw"] --> PY["Python Outer Loop<br/>PD + Velocity FF + Z PID"]
@@ -62,9 +73,11 @@ Our real breakthrough came when we switched to a **laptop-assisted outer loop**.
 >   PY -->|"roll, pitch, yawrate, thrust<br/>50 Hz"| ATT["Onboard Attitude<br/>and Rate Loop"]
 >   IMU["Onboard IMU"] --> ATT --> MIX["Motor Mixing"]
 > ```
+>
 > **Why it broke the logjam:** Zero hidden EKF-frame surprises. Every position error, velocity derivative, clamp, and mode flag lands in one CSV row right next to the exact `send_setpoint(r, p, y, t)` command sent over radio.
 
 > [!warning]- Architecture B — Onboard High-Level Commander (click to expand initial route)
+>
 > ```mermaid
 > flowchart LR
 >   MC["Mocap Pose"] -->|"send_extpos /<br/>send_extpose"| EKF["Onboard EKF<br/>State Estimator"]
@@ -72,6 +85,7 @@ Our real breakthrough came when we switched to a **laptop-assisted outer loop**.
 >   PLAN["Uploaded Poly4D<br/>go_to / takeoff"] --> POS["Onboard Position<br/>Controller"]
 >   EKF --> POS --> ATT["Onboard Attitude<br/>and Rate Loop"] --> MIX["Motor Mixing"]
 > ```
+>
 > **Why it bit us early:** Clean API (`send_extpos()` + `takeoff()`), opaque failure modes. When takeoff rushed 38 cm sideways, we couldn't tell if the EKF disagreed with Motive or if the planner was fighting a wrong world frame.
 
 ---
