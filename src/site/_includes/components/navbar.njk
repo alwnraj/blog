@@ -1,12 +1,12 @@
 {% set hasSidebar = settings.dgShowBacklinks === true or settings.dgShowLocalGraph === true or settings.dgShowToc === true or dynamics.sidebar.top.length > 0 or dynamics.sidebar.bottom.length > 0 or plugins.slots["sidebar.top"] or plugins.slots["sidebar.bottom"] %}
 {%if settings.dgHomeLink === true%}
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary">
         <div class="navbar-inner">
             <a href="/" style="text-decoration: none;">
                 {% if meta.siteLogoPath %}
                     <img class="site-logo" src="{{meta.siteLogoPath}}" alt="{{meta.siteName}}">
                 {% else %}
-                    <h1>{{meta.siteName}}</h1>
+                    <span class="navbar-brand">{{meta.siteName}}</span>
                 {% endif %}
             </a>
         </div>

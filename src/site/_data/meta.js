@@ -122,6 +122,10 @@ module.exports = async (data) => {
     timestampSettings,
     baseTheme: process.env.BASE_THEME || "dark",
     siteName: process.env.SITE_NAME_HEADER || "Digital Garden",
+    siteAuthor: process.env.SITE_AUTHOR || "Alwin Rajkumar",
+    siteDescription:
+      process.env.SITE_DESCRIPTION ||
+      "Engineering notes, robotics experiments, and systems write-ups by Alwin Rajkumar.",
     siteLogoPath: logoPath,
     logoHeight,
     mainLanguage: process.env.SITE_MAIN_LANGUAGE || "en",

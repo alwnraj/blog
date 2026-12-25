@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ meta.mainLanguage }}" style="color-scheme: only {{ meta.baseTheme }}">
   <head>
-    <title>{% if title %}{{ title }}{% else %}{{ page.fileSlug }}{% endif %}</title>
+    <title>{{ meta.siteName }}</title>
     {%include "components/pageheader.njk"%}
     {% set slotName = "common.head" %}{% include "components/pluginSlot.njk" %}
     {% set slotName = "index.head" %}{% include "components/pluginSlot.njk" %}
@@ -13,11 +13,12 @@
     {% endfor %}
   </head>
   <body class="theme-{{meta.baseTheme}} markdown-preview-view markdown-rendered markdown-preview-section {% if settings.dgShowFileTree !== true %}no-filetree{% endif %} {% if settings.dgHomeLink === true and settings.dgShowFileTree !== true %}has-navbar{% endif %} {{meta.bodyClasses}}">
+    <a class="skip-link" href="#main-content">Skip to content</a>
     {%include "components/notegrowthhistory.njk"%}
     {% set regionName = "navigation" %}
     {% set regionFallback = "components/navbar.njk" %}
     {% include "components/pluginRegion.njk" %}
-    <main class="content cm-s-obsidian print {{contentClasses}}">
+    <main id="main-content" class="content cm-s-obsidian print {{contentClasses}}">
       <header>
       {% if settings.dgShowInlineTitle === true %}
         <h1>{% if title %}{{ title }}{% else %}{{ page.fileSlug }}{% endif %}</h1>
@@ -77,8 +78,15 @@
     {% for imp in dynamics.index.footer %}
       {% include imp %}
     {% endfor %}
-    {%include "components/lucideIcons.njk"%}
-    {%include "components/basesScript.njk"%}
-    {%include "components/excalidrawScript.njk"%}
+    {% set hasSidebar = settings.dgShowBacklinks === true or settings.dgShowLocalGraph === true or settings.dgShowToc === true or dynamics.sidebar.top.length > 0 or dynamics.sidebar.bottom.length > 0 or plugins.slots["sidebar.top"] or plugins.slots["sidebar.bottom"] %}
+    {% if hasSidebar or settings.dgEnableSearch === true or settings.dgShowFileTree === true or (content and ('data-lucide' in content or '[!' in content or 'class="callout' in content)) %}
+      {% include "components/lucideIcons.njk" %}
+    {% endif %}
+    {% if content and ('obsidian-base' in content) %}
+      {% include "components/basesScript.njk" %}
+    {% endif %}
+    {% if content and ('excalidraw' in content) %}
+      {% include "components/excalidrawScript.njk" %}
+    {% endif %}
     </body>
   </html>

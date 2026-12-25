@@ -1,14 +1,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{% if description %}<meta name="description" content="{{ description }}">{% endif %}
-{% if meta.siteOrigin and page.url %}
-<link rel="canonical" href="{{ meta.siteOrigin }}{{ page.url | url }}">
-<meta property="og:url" content="{{ meta.siteOrigin }}{{ page.url | url }}">
+{% set pageDescription = description or meta.siteDescription %}
+{% set pageUrl = (meta.siteOrigin + (page.url | url)) if (meta.siteOrigin and page.url) else "" %}
+{% set pageTitle = meta.siteName if page.url == "/" else ((title or page.fileSlug) + " | " + meta.siteName) %}
+{% set ogImage = (meta.siteBaseUrl + "/img/og-default.png") if meta.siteBaseUrl else "" %}
+<meta name="description" content="{{ pageDescription }}">
+{% if pageUrl %}
+<link rel="canonical" href="{{ pageUrl }}">
+<meta property="og:url" content="{{ pageUrl }}">
 {% endif %}
-<meta property="og:title" content="{% if title %}{{ title }}{% else %}{{ meta.siteName }}{% endif %}">
-{% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
-<meta property="og:type" content="{% if page.url == '/' %}website{% else %}article{% endif %}">
-<link rel="alternate" type="application/atom+xml" title="{{ meta.siteName }}" href="{{ '/feed.xml' | url }}">
+<meta property="og:site_name" content="{{ meta.siteName }}">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ pageDescription }}">
+<meta property="og:type" content="{% if page.url == '/' or page.url == '/about/' %}website{% else %}article{% endif %}">
+{% if ogImage %}
+<meta property="og:image" content="{{ ogImage }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ ogImage }}">
+{% else %}
+<meta name="twitter:card" content="summary">
+{% endif %}
+<meta name="twitter:title" content="{{ pageTitle }}">
+<meta name="twitter:description" content="{{ pageDescription }}">
+{% if created %}<meta property="article:published_time" content="{{ created | isoDateShort }}">{% endif %}
+<link rel="alternate" type="application/atom+xml" title="{{ meta.siteName }}" href="/feed.xml">
+
+{% if pageUrl %}
+<script type="application/ld+json">
+{% if page.url == "/" %}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": {{ meta.siteName | jsonify | safe }},
+  "description": {{ pageDescription | jsonify | safe }},
+  "url": {{ pageUrl | jsonify | safe }},
+  "author": {
+    "@type": "Person",
+    "name": {{ meta.siteAuthor | jsonify | safe }}
+  }
+}
+{% elif page.url == "/about/" %}
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "name": {{ pageTitle | jsonify | safe }},
+  "description": {{ pageDescription | jsonify | safe }},
+  "url": {{ pageUrl | jsonify | safe }},
+  "mainEntity": {
+    "@type": "Person",
+    "name": {{ meta.siteAuthor | jsonify | safe }}
+  }
+}
+{% else %}
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ (title or page.fileSlug) | jsonify | safe }},
+  "description": {{ pageDescription | jsonify | safe }},
+  "url": {{ pageUrl | jsonify | safe }},
+  {% if ogImage %}"image": {{ ogImage | jsonify | safe }},{% endif %}
+  {% if created %}"datePublished": {{ (created | isoDateShort) | jsonify | safe }},{% endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ meta.siteAuthor | jsonify | safe }}
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": {{ meta.siteAuthor | jsonify | safe }}
+  }
+}
+{% endif %}
+</script>
+{% endif %}
 
 {% if metatags %}
     {% for name, content in metatags %}
@@ -75,7 +138,10 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.25.0/plugins/autoloader/prism-autoloader.min.js" integrity="sha512-sv0slik/5O0JIPdLBCR2A3XDg/1U3WuDEheZfI/DI5n8Yqc3h5kjrnr46FGBNiUAJF7rE4LHKwQ/SoSLRKAxEA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 {% endif %}
 
+{% set hasCallouts = content and ('[!' in content or 'class="callout' in content) %}
+{% if hasCallouts %}
 {% include "components/calloutScript.njk" %}
+{% endif %}
 
 {% if settings.dgShowFileTree === true or settings.dgShowLocalGraph === true or settings.dgEnableSearch === true %}
 <script defer src="https://fastly.jsdelivr.net/npm/@alpinejs/persist@3.11.1/dist/cdn.min.js"></script>

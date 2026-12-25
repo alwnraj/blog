@@ -7,6 +7,7 @@ eleventyExcludeFromCollections: true
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="robots" content="noindex">
         <title>Nothing here | {{ meta.siteName }}</title>
         <link href="/styles/digital-garden-base.css" rel="stylesheet">
         {%-if meta.themeStyle%}
@@ -18,10 +19,11 @@ eleventyExcludeFromCollections: true
         <link href="/styles/custom-style.css" rel="stylesheet">
     </head>
     <body class="theme-{{meta.baseTheme}} markdown-preview-view no-filetree has-navbar">
-        <nav class="navbar">
+        <a class="skip-link" href="#main-content">Skip to content</a>
+        <nav class="navbar" aria-label="Primary">
             <div class="navbar-inner">
                 <a href="/" style="text-decoration: none;">
-                    <h1>{{ meta.siteName }}</h1>
+                    <span class="navbar-brand">{{ meta.siteName }}</span>
                 </a>
             </div>
             <div class="navbar-actions">
@@ -31,7 +33,7 @@ eleventyExcludeFromCollections: true
                 </div>
             </div>
         </nav>
-        <main class="content centered">
+        <main id="main-content" class="content centered">
             <h1>There is nothing here</h1>
             <p>If you got here from a link, this note is probably not public yet.</p>
             <p><a class="internal-link" href="/">Go back home</a></p>

@@ -657,11 +657,20 @@ module.exports = function(eleventyConfig) {
         srcset="${meta.jpeg[1].url}"
         />`
     }
+    const largest = (meta.jpeg && meta.jpeg[meta.jpeg.length - 1]) || (meta.webp && meta.webp[meta.webp.length - 1]);
+    const numericWidth = parseInt(width, 10);
+    const outWidth = numericWidth || (largest && largest.width) || "";
+    const outHeight =
+      largest && largest.width && largest.height
+        ? Math.round((outWidth || largest.width) * (largest.height / largest.width))
+        : "";
     html += `<img
       class="${cls.toString()}"
       src="${src}"
       alt="${alt}"
-      width="${width}"
+      ${outWidth ? `width="${outWidth}"` : ""}
+      ${outHeight ? `height="${outHeight}"` : ""}
+      decoding="async"
       />`;
     imageTag.innerHTML = html;
   }
@@ -861,6 +870,21 @@ module.exports = function(eleventyConfig) {
       await Promise.all(pendingImageJobs);
       console.log(`[image] Image optimization complete`);
       pendingImageJobs.length = 0;
+    }
+    const prefix = (process.env.PATH_PREFIX || "/").replace(/\/+$/, "");
+    const manifestPath = "./dist/manifest.webmanifest";
+    if (prefix && fs.existsSync(manifestPath)) {
+      try {
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+        if (Array.isArray(manifest.icons)) {
+          manifest.icons = manifest.icons.map((icon) =>
+            icon && typeof icon.src === "string" && icon.src.startsWith("/") && !icon.src.startsWith(prefix + "/")
+              ? { ...icon, src: `${prefix}${icon.src}` }
+              : icon
+          );
+          fs.writeFileSync(manifestPath, JSON.stringify(manifest));
+        }
+      } catch {}
     }
   });
   eleventyConfig.addWatchTarget(FAVICON_SOURCE);
