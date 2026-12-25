@@ -88,12 +88,22 @@ body {
 
     .navbar {
         box-sizing: border-box;
-        padding-right: 1.5rem;
+        height: var(--dg-navbar-height);
+        padding: 0 1.5rem;
+    }
+
+    .navbar .navbar-inner {
+        margin: 0;
+        padding: 0;
     }
 
     .navbar h1 {
+        margin: 0 !important;
+        padding: 0;
         font-family: var(--font-heading);
         font-weight: 700;
+        font-size: 1.35rem;
+        line-height: 1;
         letter-spacing: -0.015em;
         color: var(--text-accent);
     }
@@ -250,8 +260,13 @@ body.no-filetree:not(:has(#page-panel)) main.content {
     max-width: var(--dg-content-max-width) !important;
     width: 100%;
     margin: 0 auto !important;
-    padding: calc(var(--dg-navbar-height) + 2.25rem) 1.5rem 4rem !important;
+    padding: calc(var(--dg-navbar-height) + 1.75rem) 1.5rem 4rem !important;
     box-sizing: border-box;
+}
+
+body.no-filetree:not(:has(#page-panel)) main.content > header h1,
+body.no-filetree:not(:has(#page-panel)) main.content.centered > h1 {
+    margin-top: 0;
 }
 
 body.no-filetree:not(:has(#page-panel)) main.content.centered {
