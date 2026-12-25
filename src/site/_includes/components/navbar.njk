@@ -10,12 +10,16 @@
                 {% endif %}
             </a>
         </div>
-        {% if hasSidebar or settings.dgEnableSearch === true %}
         <div class="navbar-actions">
-            {% set slotName = "navbar.actions" %}{% include "components/pluginSlot.njk" %}
+            <div class="navbar-links">
+                <a class="navbar-link" href="/about/">About</a>
+                <a class="navbar-link" href="/feed.xml">RSS</a>
+            </div>
+            {% if settings.dgEnableSearch === true %}
+                {% set slotName = "navbar.actions" %}{% include "components/pluginSlot.njk" %}
+            {% endif %}
             {% if hasSidebar %}{% include "components/pagePanelButton.njk" %}{% endif %}
         </div>
-        {% endif %}
     </nav>
     {%else%}
     <div class="empty-navbar" >

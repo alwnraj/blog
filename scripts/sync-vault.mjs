@@ -111,12 +111,16 @@ for (const note of published) {
 
   let content = stripComments(note.parsed.content);
 
-  // Convert ![[image.png]] or ![[image.png|440]]
+  // Convert ![[image.png]] or ![[image.png|440]] or ![[image.png|alt text]]
   content = content.replace(/!\[\[([^\]]+)\]\]/g, (full, inner) => {
     const [target, meta] = inner.split("|").map((s) => s.trim());
     const url = copyImage(target);
     if (!url) return full;
-    const alt = meta ? `${path.basename(target)}|${meta}` : path.basename(target);
+    const alt = !meta
+      ? path.basename(target)
+      : /^\d+$/.test(meta)
+        ? `${path.basename(target)}|${meta}`
+        : meta;
     return `![${alt}](${url})`;
   });
 

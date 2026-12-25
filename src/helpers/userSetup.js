@@ -35,7 +35,7 @@ function userEleventySetup(eleventyConfig) {
     return (notes || [])
       .filter((item) => {
         const tags = item.data?.tags || [];
-        return !tags.includes("gardenEntry") && !item.data?.hide;
+        return !tags.includes("gardenEntry") && !tags.includes("page") && !item.data?.hide;
       })
       .sort((a, b) => {
         const da = new Date(a.data?.created || a.date || 0).getTime();
