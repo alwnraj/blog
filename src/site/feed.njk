@@ -1,0 +1,25 @@
+---json
+{
+  "permalink": "/feed.xml",
+  "eleventyExcludeFromCollections": true
+}
+---
+{% if meta.siteBaseUrl -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:base="{{ meta.siteBaseUrl }}/">
+  <title>{{ meta.siteName }}</title>
+  <link href="{{ meta.siteOrigin }}{{ permalink | url }}" rel="self"/>
+  <link href="{{ meta.siteBaseUrl }}/"/>
+  <updated>{{ collections.note | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
+  <id>{{ meta.siteBaseUrl }}/</id>
+  {%- for note in (collections.note | publishedPosts) -%}
+  <entry>
+    <title>{%- if note.data.title -%}{{ note.data.title }}{%- else -%}{{ note.fileSlug }}{%- endif -%}</title>
+    <updated>{%- if note.data.updated -%}{{ note.data.updated | dateToZulu }}{%- elseif note.data.created -%}{{ note.data.created | dateToZulu }}{%- else -%}{{ note.date | dateToRfc3339 }}{%- endif -%}</updated>
+    <id>{{ meta.siteOrigin }}{{ note.url | url }}</id>
+    <content type="html">{{- note.templateContent | hideDataview | taggify | link | resolveMdLinks(note.inputPath) | fixFeedUrls(meta.siteBaseUrl) | htmlToAbsoluteUrls(meta.siteBaseUrl + "/") | xmlSafe -}}</content>
+    <link href="{{ meta.siteOrigin }}{{ note.url | url }}"/>
+  </entry>
+  {%- endfor -%}
+</feed>
+{% endif %}

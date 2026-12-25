@@ -1,0 +1,37 @@
+<script>
+  (function () {
+    const frames = document.querySelectorAll('iframe.widget-frame');
+    if (!frames.length) return;
+
+    function fitFrame(frame) {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        frame.style.height = '0px';
+        const h = Math.max(
+          doc.body ? doc.body.scrollHeight : 0,
+          doc.documentElement ? doc.documentElement.scrollHeight : 0
+        );
+        frame.style.height = h > 120 ? (h + 6) + 'px' : '';
+      } catch (e) {
+        // Cross-origin fallback: keep CSS default height
+      }
+    }
+
+    frames.forEach(function (frame) {
+      frame.addEventListener('load', function () { fitFrame(frame); });
+      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+        fitFrame(frame);
+      }
+      const callout = frame.closest('.callout.is-collapsible');
+      if (callout) {
+        const title = callout.querySelector('.callout-title');
+        if (title) {
+          title.addEventListener('click', function () {
+            setTimeout(function () { fitFrame(frame); }, 60);
+          });
+        }
+      }
+    });
+  })();
+</script>

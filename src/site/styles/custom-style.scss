@@ -1,0 +1,318 @@
+/* Custom theme inspired by notes.ole.dev:
+   Deep navy-indigo dark canvas with your original self-hosted PT Sans font,
+   clean centered single-column reading prose, crisp tables, dark Mermaid,
+   and auto-resizing interactive embeds. */
+
+@font-face {
+    font-family: "PT Sans";
+    src: local("PT Sans"), local("PTSans-Regular"), url("../img/fonts/PTSans-Regular-latin-ext.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "PT Sans";
+    src: local("PT Sans"), local("PTSans-Regular"), url("../img/fonts/PTSans-Regular-latin.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "PT Sans";
+    src: local("PT Sans Bold"), local("PTSans-Bold"), url("../img/fonts/PTSans-Bold-latin-ext.woff2") format("woff2");
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "PT Sans";
+    src: local("PT Sans Bold"), local("PTSans-Bold"), url("../img/fonts/PTSans-Bold-latin.woff2") format("woff2");
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --font-heading: "PT Sans", -apple-system, "Helvetica Neue", "Segoe UI", "Roboto", sans-serif;
+    --font-default: "PT Sans", -apple-system, "Helvetica Neue", "Segoe UI", "Roboto", sans-serif;
+    --font-text-theme: var(--font-default);
+    --font-interface-theme: var(--font-default);
+}
+
+body.theme-dark {
+    --background-primary: #1a1b26;
+    --background-primary-alt: #202231;
+    --background-secondary: #161722;
+    --background-secondary-alt: #24273a;
+    --background-modifier-border: #2e324a;
+    --background-modifier-hover: #26293d;
+    --surface: #202231;
+    --surface-inset: #25283b;
+
+    --text-normal: #dfe3f5;
+    --text-muted: #9aa3c2;
+    --text-faint: #6c7596;
+    --text-accent: #8ca8ff;
+    --text-accent-hover: #b2c5ff;
+    --text-on-accent: #141624;
+
+    --interactive-accent: #7f9cf5;
+    --interactive-accent-hover: #9fb6ff;
+    --interactive-normal: #24273a;
+    --interactive-hover: #2d3149;
+
+    --link-color: #8ca8ff;
+    --link-color-hover: #b2c5ff;
+    --text-selection: rgba(140, 168, 255, 0.24);
+    --text-highlight-bg: rgba(246, 201, 102, 0.26);
+    --rule: #2e324a;
+    --accent-wash: rgba(140, 168, 255, 0.1);
+}
+
+body {
+    margin: 0;
+    --dg-content-max-width: 780px;
+    --dg-content-font-size: 17px;
+    --dg-content-line-height: 1.65;
+    --note-icon-1: url(../img/tree-1.svg);
+    --note-icon-2: url(../img/tree-2.svg);
+    --note-icon-3: url(../img/tree-3.svg);
+    --note-icon-fallback: url(../img/default-note-icon.svg);
+
+    .navbar {
+        box-sizing: border-box;
+        padding-right: 1.5rem;
+    }
+
+    .navbar h1 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--text-accent);
+    }
+
+    pre,
+    pre[class*="language-"] {
+        background: #13141f !important;
+        border: 1px solid var(--background-modifier-border);
+        border-radius: 8px;
+        cursor: auto;
+    }
+
+    .content h1,
+    .content h2,
+    .content h3 {
+        font-family: var(--font-heading);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    .content h1 {
+        font-size: 2.1rem;
+        line-height: 1.22;
+    }
+
+    /* Side-by-side multi-image rows */
+    .image-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+        gap: 0.75rem;
+        align-items: start;
+        margin: 1rem 0;
+
+        img,
+        picture {
+            width: 100%;
+            height: auto;
+            margin: 0;
+        }
+    }
+
+    /* Crisp tables: keep measurement values & headers on a single line */
+    .table-wrapper {
+        overflow-x: auto;
+        margin: 1.5rem 0;
+    }
+
+    .table-wrapper table {
+        width: max-content;
+        min-width: 100%;
+        font-size: 0.88em;
+        line-height: 1.45;
+        border-collapse: collapse;
+    }
+
+    .table-wrapper th,
+    .table-wrapper td {
+        padding: 0.55em 0.8em;
+        vertical-align: top;
+        text-align: left;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .table-wrapper th {
+        white-space: nowrap;
+    }
+
+    .table-wrapper td code,
+    .table-wrapper th code,
+    .table-wrapper td strong,
+    .table-wrapper th strong {
+        white-space: nowrap;
+    }
+
+    /* Embedded interactive HTML widgets */
+    .widget-embed {
+        margin: 1rem 0 0;
+    }
+
+    .widget-frame {
+        display: block;
+        width: 100%;
+        height: 480px;
+        border: 1px solid var(--background-modifier-border);
+        border-radius: 8px;
+        background: var(--background-primary);
+    }
+
+    /* Clean chronological post list on the homepage */
+    .post-list {
+        margin-top: 2rem;
+
+        h2 {
+            margin-bottom: 1rem;
+        }
+    }
+
+    .post-list-items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 1.15rem;
+    }
+
+    .post-list-item {
+        padding-bottom: 1.15rem;
+        border-bottom: 1px solid var(--background-modifier-border);
+
+        &:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+    }
+
+    .post-list-link {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        text-decoration: none;
+        flex-wrap: wrap;
+    }
+
+    .post-list-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--text-accent);
+    }
+
+    .post-list-link:hover .post-list-title {
+        color: var(--text-accent-hover);
+        text-decoration: underline;
+    }
+
+    .post-list-date {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .post-list-desc {
+        margin: 0.35rem 0 0;
+        font-size: 0.94rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+}
+
+/* True symmetrical centering across all viewports when neither sidebar is active */
+body.no-filetree:not(:has(#page-panel)) main.content {
+    max-width: var(--dg-content-max-width) !important;
+    width: 100%;
+    margin: 0 auto !important;
+    padding: calc(var(--dg-navbar-height) + 2.25rem) 1.5rem 4rem !important;
+    box-sizing: border-box;
+}
+
+body.no-filetree:not(:has(#page-panel)) main.content.centered {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    text-align: center;
+    padding-top: calc(var(--dg-navbar-height) + 5rem) !important;
+}
+
+/* Dark Mermaid container (beats .markdown-preview-view pre.mermaid specificity) */
+.markdown-preview-view pre.mermaid {
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    overflow-x: auto;
+}
+
+.markdown-preview-view pre.mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Centered & mobile-safe MathJax display equations */
+.markdown-preview-view mjx-container[jax="SVG"][display="true"] {
+    display: block !important;
+    max-width: 100%;
+    margin: 1.25em 0 !important;
+    padding: 0.15em 0;
+    text-align: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.markdown-preview-view mjx-container[jax="SVG"][display="true"] > svg {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Collapsible callout affordance & fold chevron animation */
+.markdown-preview-view .callout.is-collapsible .callout-title {
+    cursor: pointer;
+    user-select: none;
+}
+
+.markdown-preview-view .callout.is-collapsible .callout-fold {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.markdown-preview-view .callout.is-collapsible .callout-fold svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.15s ease;
+}
+
+.markdown-preview-view .callout.is-collapsible.is-collapsed .callout-fold svg {
+    transform: rotate(-90deg);
+}

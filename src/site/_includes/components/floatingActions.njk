@@ -1,0 +1,11 @@
+{% set hasSidebar = settings.dgShowBacklinks === true or settings.dgShowLocalGraph === true or settings.dgShowToc === true or dynamics.sidebar.top.length > 0 or dynamics.sidebar.bottom.length > 0 or plugins.slots["sidebar.top"] or plugins.slots["sidebar.bottom"] %}
+{% if hasSidebar or plugins.slots["floating.bottomRight"] %}
+<div class="floating-actions floating-bottom-right">
+    {% if hasSidebar %}
+    <button type="button" class="page-panel-toggle page-panel-fab" aria-controls="page-panel" aria-expanded="false" aria-label="{{ meta.uiStrings.pagePanelLabel }}" title="{{ meta.uiStrings.pagePanelLabel }}">
+        <i data-lucide="panel-right"></i>
+    </button>
+    {% endif %}
+    {% set slotName = "floating.bottomRight" %}{% include "components/pluginSlot.njk" %}
+</div>
+{% endif %}

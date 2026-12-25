@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 318" width="920" height="318">
+  <rect width="920" height="318" rx="6" fill="#181a17" stroke="#2a2d27" stroke-width="1"/>
+  <text x="22" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#93968c" letter-spacing="0.8">BANK-ANGLE LIFT LOSS  ·  EXTRA RAW THRUST NEEDED TO PRESERVE ALTITUDE (BASE HOVER = 34,000 RAW)</text>
+  <line x1="0" y1="40" x2="920" y2="40" stroke="#2a2d27" stroke-width="1"/>
+
+  <line x1="86" y1="264.0" x2="846" y2="264.0" stroke="#232621" stroke-width="1"/><text x="76" y="268.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">+0</text><line x1="86" y1="215.0" x2="846" y2="215.0" stroke="#232621" stroke-width="1"/><text x="76" y="219.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">+1,500</text><line x1="86" y1="166.0" x2="846" y2="166.0" stroke="#232621" stroke-width="1"/><text x="76" y="170.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">+3,000</text><line x1="86" y1="117.0" x2="846" y2="117.0" stroke="#232621" stroke-width="1"/><text x="76" y="121.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">+4,500</text><line x1="86" y1="68.0" x2="846" y2="68.0" stroke="#232621" stroke-width="1"/><text x="76" y="72.0" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">+6,000</text><line x1="86.0" y1="68" x2="86.0" y2="264" stroke="#232621" stroke-width="1"/><text x="86.0" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">0°</text><line x1="276.0" y1="68" x2="276.0" y2="264" stroke="#232621" stroke-width="1"/><text x="276.0" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">8°</text><line x1="371.0" y1="68" x2="371.0" y2="264" stroke="#232621" stroke-width="1"/><text x="371.0" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#6fa68e">12°</text><line x1="466.0" y1="68" x2="466.0" y2="264" stroke="#232621" stroke-width="1"/><text x="466.0" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">16°</text><line x1="561.0" y1="68" x2="561.0" y2="264" stroke="#232621" stroke-width="1"/><text x="561.0" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">20°</text><line x1="703.5" y1="68" x2="703.5" y2="264" stroke="#232621" stroke-width="1"/><text x="703.5" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#d88a50">26°</text><line x1="846.0" y1="68" x2="846.0" y2="264" stroke="#232621" stroke-width="1"/><text x="846.0" y="284" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#7c8277">32°</text>
+  <line x1="86" y1="264" x2="846" y2="264" stroke="#3d4239" stroke-width="1.2"/>
+  <line x1="86" y1="68" x2="86" y2="264" stroke="#3d4239" stroke-width="1.2"/>
+
+  <!-- Cap horizontal line at +3400 -->
+  <line x1="86" y1="152.9" x2="846" y2="152.9" stroke="#d46b5c" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="96" y="145.9" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#e28b7f">Compensation cap: +3,400 raw (leaves margin for Z PID)</text>
+
+  <!-- Curves -->
+  <path d="M86.0,264.0 L109.8,263.8 L133.5,263.3 L157.2,262.5 L181.0,261.3 L204.8,259.8 L228.5,257.9 L252.2,255.7 L276.0,253.1 L299.8,250.2 L323.5,246.9 L347.2,243.2 L371.0,239.2 L394.8,234.8 L418.5,230.0 L442.2,224.8 L466.0,219.2 L489.8,213.3 L513.5,206.8 L537.2,200.0 L561.0,192.7 L584.8,185.0 L608.5,176.8 L632.2,168.1 L656.0,158.9 L679.8,149.2 L703.5,138.9 L727.2,128.1 L751.0,116.8 L774.8,104.8 L798.5,92.2 L822.2,78.9 L846.0,65.0" fill="none" stroke="#d88a50" stroke-width="2" stroke-dasharray="5 4"/>
+  <path d="M86.0,264.0 L109.8,263.8 L133.5,263.3 L157.2,262.5 L181.0,261.3 L204.8,259.8 L228.5,257.9 L252.2,255.7 L276.0,253.1 L299.8,250.2 L323.5,246.9 L347.2,243.2 L371.0,239.2 L394.8,234.8 L418.5,230.0 L442.2,224.8 L466.0,219.2 L489.8,213.3 L513.5,206.8 L537.2,200.0 L561.0,192.7 L584.8,185.0 L608.5,176.8 L632.2,168.1 L656.0,158.9 L679.8,152.9 L703.5,152.9 L727.2,152.9 L751.0,152.9 L774.8,152.9 L798.5,152.9 L822.2,152.9 L846.0,152.9" fill="none" stroke="#6fa68e" stroke-width="2.6"/>
+
+  <!-- 12 deg hover cap callout -->
+  <circle cx="371.0" cy="239.2" r="4.5" fill="#6fa68e" stroke="#141513" stroke-width="1.5"/>
+  <line x1="371.0" y1="234.2" x2="371.0" y2="203.2" stroke="#4e554a" stroke-width="1"/>
+  <text x="371.0" y="197.2" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#6fa68e">12° hover cap · 97.8% lift (+760 raw)</text>
+
+  <!-- 26 deg airborne cap callout -->
+  <circle cx="703.5" cy="138.9" r="4.5" fill="#d88a50" stroke="#141513" stroke-width="1.5"/>
+  <circle cx="703.5" cy="152.9" r="4.5" fill="#6fa68e" stroke="#141513" stroke-width="1.5"/>
+  <line x1="703.5" y1="133.9" x2="683.5" y2="108.9" stroke="#d88a50" stroke-width="1"/>
+  <text x="679.5" y="103.9" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#d88a50">26° airborne cap · 89.9% lift (+3,828 needed → capped +3,400)</text>
+
+  <!-- Legend -->
+  <line x1="86" y1="300" x2="110" y2="300" stroke="#6fa68e" stroke-width="2.6"/>
+  <text x="118" y="304" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#c4c1b7">Applied feedforward compensation</text>
+  <line x1="352" y1="300" x2="376" y2="300" stroke="#d88a50" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="384" y="304" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11.5" fill="#c4c1b7">Exact geometric lift deficit  thrust · (1/cos(θ) − 1)</text>
+</svg>

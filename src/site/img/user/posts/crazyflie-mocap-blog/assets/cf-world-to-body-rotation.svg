@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340">
+<defs>
+<marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6b7066"/></marker>
+<marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6fa68e"/></marker>
+<marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d88a50"/></marker>
+<marker id="ac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d46b5c"/></marker>
+</defs>
+<rect width="920" height="340" rx="6" fill="#181a17" stroke="#2a2d27" stroke-width="1"/>
+<text x="24" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#93968c" letter-spacing="0.8">WORLD-TO-BODY ROTATION  ·  FIXED TARGET AT WORLD (+1, 0)  ·  BODY ERROR = R(−ψ) · WORLD ERROR</text>
+<line x1="0" y1="42" x2="920" y2="42" stroke="#2a2d27" stroke-width="1"/>
+<text x="22" y="68" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e5e2d9">0° Aligned</text>
+<text x="284" y="68" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#6fa68e">ψ = +0°</text>
+<line x1="50" y1="162" x2="260" y2="162" stroke="#393e36" stroke-width="1.2" marker-end="url(#am)"/>
+<line x1="148" y1="226" x2="148" y2="94" stroke="#393e36" stroke-width="1.2" marker-end="url(#am)"/>
+<text x="264" y="166" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7c8277">+X</text>
+<text x="154" y="102" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7c8277">+Y</text>
+<line x1="148" y1="162" x2="224" y2="162" stroke="#d88a50" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#aa)"/>
+<circle cx="228" cy="162" r="4.5" fill="#d88a50"/>
+<text x="228" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#d88a50">target</text>
+<g transform="translate(148 162) rotate(0)">
+<circle cx="-22" cy="-22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="22" cy="-22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="-22" cy="22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="22" cy="22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<path d="M-22 -22L22 22M-22 22L22 -22" stroke="#4f564c" stroke-width="4" stroke-linecap="round"/>
+<rect x="-9" y="-9" width="18" height="18" rx="3" fill="#141513" stroke="#6fa68e" stroke-width="1.4"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="#6fa68e" stroke-width="2.4" marker-end="url(#as)"/>
+<line x1="0" y1="0" x2="0" y2="-46" stroke="#709fc9" stroke-width="1.7" marker-end="url(#am)"/>
+</g>
+<text x="194" y="150" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6fa68e">body +x</text>
+<rect x="20" y="244" width="266" height="78" rx="4" fill="#121311" stroke="#2a2d27" stroke-width="1"/>
+<text x="32" y="265" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#93968c">body_err_x (pitch): <tspan fill="#6fa68e">+1.000 m</tspan></text>
+<text x="32" y="284" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#93968c">body_err_y (roll):  <tspan fill="#e5e2d9">+0.000 m</tspan></text>
+<text x="32" y="306" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#b0b3a8">Pure forward pitch toward target</text>
+<line x1="306" y1="42" x2="306" y2="340" stroke="#2a2d27" stroke-width="1"/>
+<text x="328" y="68" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e5e2d9">+55° Rotated</text>
+<text x="590" y="68" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#d88a50">ψ = +55°</text>
+<line x1="356" y1="162" x2="566" y2="162" stroke="#393e36" stroke-width="1.2" marker-end="url(#am)"/>
+<line x1="454" y1="226" x2="454" y2="94" stroke="#393e36" stroke-width="1.2" marker-end="url(#am)"/>
+<text x="570" y="166" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7c8277">+X</text>
+<text x="460" y="102" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7c8277">+Y</text>
+<line x1="454" y1="162" x2="530" y2="162" stroke="#d88a50" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#aa)"/>
+<circle cx="534" cy="162" r="4.5" fill="#d88a50"/>
+<text x="534" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#d88a50">target</text>
+<g transform="translate(454 162) rotate(-55)">
+<circle cx="-22" cy="-22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="22" cy="-22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="-22" cy="22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="22" cy="22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<path d="M-22 -22L22 22M-22 22L22 -22" stroke="#4f564c" stroke-width="4" stroke-linecap="round"/>
+<rect x="-9" y="-9" width="18" height="18" rx="3" fill="#141513" stroke="#6fa68e" stroke-width="1.4"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="#6fa68e" stroke-width="2.4" marker-end="url(#as)"/>
+<line x1="0" y1="0" x2="0" y2="-46" stroke="#709fc9" stroke-width="1.7" marker-end="url(#am)"/>
+</g>
+<text x="496" y="108" text-anchor="start" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#6fa68e">body +x</text>
+<rect x="326" y="244" width="266" height="78" rx="4" fill="#121311" stroke="#2a2d27" stroke-width="1"/>
+<text x="338" y="265" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#93968c">body_err_x (pitch): <tspan fill="#d88a50">+0.574 m</tspan></text>
+<text x="338" y="284" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#93968c">body_err_y (roll):  <tspan fill="#e5e2d9">−0.819 m</tspan></text>
+<text x="338" y="306" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#b0b3a8">Mixed pitch + right roll</text>
+<line x1="612" y1="42" x2="612" y2="340" stroke="#2a2d27" stroke-width="1"/>
+<text x="634" y="68" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#e5e2d9">180° Reversed</text>
+<text x="896" y="68" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#d46b5c">ψ = +180°</text>
+<line x1="662" y1="162" x2="872" y2="162" stroke="#393e36" stroke-width="1.2" marker-end="url(#am)"/>
+<line x1="760" y1="226" x2="760" y2="94" stroke="#393e36" stroke-width="1.2" marker-end="url(#am)"/>
+<text x="876" y="166" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7c8277">+X</text>
+<text x="766" y="102" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#7c8277">+Y</text>
+<line x1="760" y1="162" x2="836" y2="162" stroke="#d88a50" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#aa)"/>
+<circle cx="840" cy="162" r="4.5" fill="#d88a50"/>
+<text x="840" y="180" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" fill="#d88a50">target</text>
+<g transform="translate(760 162) rotate(-180)">
+<circle cx="-22" cy="-22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="22" cy="-22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="-22" cy="22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<circle cx="22" cy="22" r="11" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.3"/>
+<path d="M-22 -22L22 22M-22 22L22 -22" stroke="#4f564c" stroke-width="4" stroke-linecap="round"/>
+<rect x="-9" y="-9" width="18" height="18" rx="3" fill="#141513" stroke="#d46b5c" stroke-width="1.4"/>
+<line x1="0" y1="0" x2="62" y2="0" stroke="#d46b5c" stroke-width="2.4" marker-end="url(#ac)"/>
+<line x1="0" y1="0" x2="0" y2="-46" stroke="#709fc9" stroke-width="1.7" marker-end="url(#am)"/>
+</g>
+<text x="702" y="148" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#d46b5c">body +x</text>
+<rect x="632" y="244" width="266" height="78" rx="4" fill="#121311" stroke="#2a2d27" stroke-width="1"/>
+<text x="644" y="265" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#93968c">body_err_x (pitch): <tspan fill="#d46b5c">−1.000 m</tspan></text>
+<text x="644" y="284" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#93968c">body_err_y (roll):  <tspan fill="#e5e2d9">+0.000 m</tspan></text>
+<text x="644" y="306" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" fill="#b0b3a8">Inverted! Wrong yaw = flyaway</text>
+</svg>

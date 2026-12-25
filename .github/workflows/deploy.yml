@@ -1,8 +1,8 @@
-name: Deploy to GitHub Pages
+name: Deploy Digital Garden to GitHub Pages
 
 on:
   push:
-    branches: [master, main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -20,27 +20,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
       - name: Install dependencies
-        run: bun install --frozen-lockfile
-      - name: Build Astro site
-        run: bun run build
+        run: npm ci
+
+      - name: Build Digital Garden
         env:
-          ASTRO_TELEMETRY_DISABLED: '1'
-          SITE_URL: https://alwnraj.github.io
-          BASE_PATH: /blog
+          PATH_PREFIX: /blog/
+          SITE_BASE_URL: https://alwnraj.github.io/blog
+        run: npm run build
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
 
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

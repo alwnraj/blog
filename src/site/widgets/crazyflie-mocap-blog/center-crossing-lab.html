@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Interactive Lab 02 — Cubic vs Signed Quadratic Center Crossing</title>
+<style>
+:root{--bg:#141513;--surface:#1b1d1a;--surface-2:#222521;--ink:#e5e2d9;--ink-dim:#c4c1b7;--muted:#93968c;--line:#2a2d27;--line-strong:#3d4239;--amber:#d88a50;--amber-soft:rgba(216,138,80,.14);--sage:#6fa68e;--coral:#d46b5c;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+.card{max-width:860px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font:11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.head b{color:var(--sage);font-weight:500}
+.body{padding:22px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.controls{display:flex;flex-direction:column;gap:14px}
+h2{margin:0;font-size:1.05rem;font-weight:600}
+p{margin:0;font-size:.88rem;color:var(--muted)}
+code{font:0.84em var(--mono);background:var(--surface-2);color:#e8c7a3;padding:.1em .35em;border-radius:3px}
+.slider-row{display:grid;gap:6px}
+.slider-row label{display:flex;justify-content:space-between;font:12.5px var(--mono);color:var(--ink-dim)}
+.slider-row strong{color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--amber);cursor:pointer}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:12px var(--mono);padding:6px 12px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-dim);cursor:pointer}
+button:hover,button.active,button[aria-selected="true"]{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+.readout{font:13px/1.75 var(--mono);background:#121311;border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.k{color:var(--muted)}.v-sage{color:var(--sage)}.v-amber{color:var(--amber)}.v-coral{color:var(--coral)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="card">
+  <div class="head"><span><b>Interactive Lab 02</b> · Cubic sin³(θ) vs. Old sin(θ)|sin(θ)|</span>
+    <div class="btn-row"><button id="bc" aria-selected="true">Fixed: sin³(θ)</button><button id="bq" aria-selected="false">Old: sin(θ)|sin(θ)|</button></div>
+  </div>
+  <div class="body"><div class="grid">
+    <svg viewBox="0 0 400 310">
+      <g stroke="#242722" stroke-width="1"><path d="M25 100H375M200 18V182"/></g>
+      <path id="gh" fill="none" stroke="#3b4038" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <path id="mn" fill="none" stroke="#6fa68e" stroke-width="2.6"/>
+      <circle cx="200" cy="100" r="3.5" fill="#93968c"/>
+      <circle id="dt" cx="200" cy="100" r="6.5" fill="#d88a50" stroke="#141513" stroke-width="2"/>
+      <line x1="25" y1="205" x2="375" y2="205" stroke="#2a2d27"/>
+      <text x="26" y="220" font-family="ui-monospace,monospace" font-size="10" fill="#93968c">Vertical accel ÿ(θ) — watch 180° crossing</text>
+      <line x1="25" y1="262" x2="375" y2="262" stroke="#363b33" stroke-dasharray="3 3"/>
+      <line x1="200" y1="226" x2="200" y2="298" stroke="#363b33" stroke-dasharray="3 3"/>
+      <path id="ap" fill="none" stroke="#6fa68e" stroke-width="2"/>
+      <circle id="ad" cx="25" cy="262" r="5" fill="#e5e2d9" stroke="#141513" stroke-width="1.5"/>
+      <text x="25" y="306" font-family="ui-monospace,monospace" font-size="9.5" fill="#777b72">0°</text>
+      <text x="190" y="306" font-family="ui-monospace,monospace" font-size="9.5" fill="#d88a50">180°</text>
+      <text x="352" y="306" font-family="ui-monospace,monospace" font-size="9.5" fill="#777b72">360°</text>
+    </svg>
+    <div class="controls">
+      <h2 id="ttl">Cubic profile: smooth zero acceleration at crossing</h2>
+      <p id="dsc">Toggle between the old signed quadratic and cubic profile, then scrub across 180°.</p>
+      <div class="slider-row"><label for="ph">Path phase θ <strong id="pd">0°</strong></label><input id="ph" type="range" min="0" max="360" value="0"></div>
+      <div class="btn-row"><button id="pl">Play loop</button><button id="j180">Jump to 180° crossing</button></div>
+      <div class="readout">
+        <div><span class="k">x(θ) = sin(2θ):</span> <span id="rx" class="v-sage">+0.000</span></div>
+        <div><span class="k">y(θ):          </span> <span id="ry" class="v-sage">+0.000</span></div>
+        <div><span class="k">accel ÿ(θ):    </span> <span id="ra" class="v-amber">+0.000</span></div>
+      </div>
+    </div>
+  </div></div>
+</div><script>
+let mode='cubic',raf=null;const ph=document.getElementById('ph'),pl=document.getElementById('pl'),fmt=n=>{const v=Math.abs(n)<5e-4?0:n;return(v>=0?'+':'−')+Math.abs(v).toFixed(3)};
+const ev=(r,m)=>{const s=Math.sin(r),c=Math.cos(r),x=Math.sin(2*r);return m==='cubic'?{x,y:s*s*s,acc:6*s*c*c-3*s*s*s}:{x,y:s*Math.abs(s),acc:(s>=0?1:-1)*2*Math.cos(2*r)}};
+const bp=m=>Array.from({length:181},(_,i)=>{const p=ev(i*2*Math.PI/180,m);return(i?'L':'M')+(200+150*p.x).toFixed(1)+','+(100-76*p.y).toFixed(1)}).join(' ')+' Z';
+const ba=m=>{const sy=12.5,sg=[],add=(a,b)=>{const pts=[];for(let d=a;d<=b;d+=2){const e=d===0?.001:d===180?(a===0?-.001:.001):d===360?-.001:0,p=ev((d+e)*Math.PI/180,m);pts.push((pts.length?'L':'M')+(25+d/360*350).toFixed(1)+','+(262-p.acc*sy).toFixed(1))}sg.push(pts.join(' '))};if(m==='quad'){add(0,180);sg.push(`M200,${262-2*sy} L200,${262+2*sy}`);add(180,360)}else add(0,360);return sg.join(' ')};
+function draw(){const o=mode==='cubic'?'quad':'cubic',col=mode==='cubic'?'#6fa68e':'#d46b5c';
+document.getElementById('mn').setAttribute('d',bp(mode));document.getElementById('gh').setAttribute('d',bp(o));document.getElementById('ap').setAttribute('d',ba(mode));
+document.getElementById('mn').setAttribute('stroke',col);document.getElementById('ap').setAttribute('stroke',col);
+document.getElementById('bc').setAttribute('aria-selected',String(mode==='cubic'));document.getElementById('bq').setAttribute('aria-selected',String(mode==='quad'));
+document.getElementById('ttl').textContent=mode==='cubic'?'Cubic profile: smooth zero acceleration at crossing':'Old signed quadratic: instant ±2.0 acceleration cliff';dot()}
+function dot(){const d=Number(ph.value),p=ev(d*Math.PI/180,mode),jmp=mode==='quad'&&(d===0||d===180||d===360);
+document.getElementById('pd').textContent=d+'°';document.getElementById('dt').setAttribute('cx',(200+150*p.x).toFixed(1));document.getElementById('dt').setAttribute('cy',(100-76*p.y).toFixed(1));
+document.getElementById('ad').setAttribute('cx',(25+d/360*350).toFixed(1));document.getElementById('ad').setAttribute('cy',(262-(jmp?0:p.acc)*12.5).toFixed(1));
+document.getElementById('rx').textContent=fmt(p.x);document.getElementById('ry').textContent=fmt(p.y);
+const ra=document.getElementById('ra');ra.textContent=jmp?'±2.000 (step jump!)':fmt(p.acc);ra.className=mode==='quad'&&(Math.abs(d-180)<=6||d<=6||d>=354)?'v-coral':'v-amber'}
+document.getElementById('bc').onclick=()=>{mode='cubic';draw()};document.getElementById('bq').onclick=()=>{mode='quad';draw()};
+ph.oninput=dot;document.getElementById('j180').onclick=()=>{ph.value=180;dot()};
+pl.onclick=()=>{if(raf){cancelAnimationFrame(raf);raf=null;pl.textContent='Play loop';pl.classList.remove('active')}else{pl.textContent='Pause';pl.classList.add('active');let t=performance.now();const f=n=>{ph.value=(Number(ph.value)+(n-t)/1000*55)%360;t=n;dot();raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}};
+draw();
+</script></body></html>

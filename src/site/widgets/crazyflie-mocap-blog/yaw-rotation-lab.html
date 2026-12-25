@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>Interactive Lab 01 — World-to-body heading rotation</title>
+<style>
+:root{--bg:#141513;--surface:#1b1d1a;--surface-2:#222521;--ink:#e5e2d9;--ink-dim:#c4c1b7;--muted:#93968c;--line:#2a2d27;--line-strong:#3d4239;--amber:#d88a50;--amber-soft:rgba(216,138,80,.14);--sage:#6fa68e;--coral:#d46b5c;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--mono:'SF Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}
+.card{max-width:860px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font:11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.head b{color:var(--sage);font-weight:500}
+.body{padding:22px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.controls{display:flex;flex-direction:column;gap:14px}
+h2{margin:0;font-size:1.05rem;font-weight:600}
+p{margin:0;font-size:.88rem;color:var(--muted)}
+code{font:0.84em var(--mono);background:var(--surface-2);color:#e8c7a3;padding:.1em .35em;border-radius:3px}
+.slider-row{display:grid;gap:6px}
+.slider-row label{display:flex;justify-content:space-between;font:12.5px var(--mono);color:var(--ink-dim)}
+.slider-row strong{color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--amber);cursor:pointer}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:12px var(--mono);padding:6px 12px;border-radius:3px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink-dim);cursor:pointer}
+button:hover,button.active,button[aria-selected="true"]{border-color:var(--amber);background:var(--amber-soft);color:var(--ink)}
+.readout{font:13px/1.75 var(--mono);background:#121311;border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.k{color:var(--muted)}.v-sage{color:var(--sage)}.v-amber{color:var(--amber)}.v-coral{color:var(--coral)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="card">
+  <div class="head"><span><b>Interactive Lab 01</b> · World-to-body heading rotation</span><span>R(−ψ) · e_world</span></div>
+  <div class="body"><div class="grid">
+    <svg viewBox="0 0 380 310">
+      <defs>
+        <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6b7066"/></marker>
+        <marker id="as" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6fa68e"/></marker>
+        <marker id="aa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#d88a50"/></marker>
+      </defs>
+      <g stroke="#242722" stroke-width="1"><path d="M30 50H350M30 100H350M30 155H350M30 210H350M30 260H350M80 20V290M135 20V290M190 20V290M245 20V290M300 20V290"/></g>
+      <path d="M40 155H340M170 285V25" stroke="#53594f" stroke-width="1.5" marker-end="url(#am)" fill="none"/>
+      <text x="305" y="176" font-family="ui-monospace,monospace" font-size="11" fill="#93968c">World +X</text>
+      <text x="180" y="34" font-family="ui-monospace,monospace" font-size="11" fill="#93968c">World +Y</text>
+      <line x1="170" y1="155" x2="290" y2="155" stroke="#d88a50" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#aa)"/>
+      <circle cx="294" cy="155" r="5.5" fill="#d88a50"/>
+      <text x="242" y="138" font-family="ui-monospace,monospace" font-size="11" fill="#d88a50">Target (+1, 0)</text>
+      <g id="grp" transform="translate(170 155) rotate(-55)">
+        <circle cx="-30" cy="-30" r="15" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.5"/>
+        <circle cx="30" cy="-30" r="15" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.5"/>
+        <circle cx="-30" cy="30" r="15" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="15" fill="rgba(111,166,142,0.08)" stroke="#3d4239" stroke-width="1.5"/>
+        <path d="M-30 -30L30 30M-30 30L30 -30" stroke="#4f564c" stroke-width="5" stroke-linecap="round"/>
+        <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#141513" stroke="#6fa68e" stroke-width="1.5"/>
+        <line x1="0" y1="0" x2="88" y2="0" stroke="#6fa68e" stroke-width="2.5" marker-end="url(#as)"/>
+        <line x1="0" y1="0" x2="0" y2="-68" stroke="#709fc9" stroke-width="2" marker-end="url(#am)"/>
+      </g>
+      <text id="bx" font-family="ui-monospace,monospace" font-size="11" fill="#6fa68e">body +x (nose)</text>
+      <text id="by" font-family="ui-monospace,monospace" font-size="11" fill="#709fc9">body +y</text>
+    </svg>
+    <div class="controls">
+      <h2>Rotate the drone, keep the target fixed</h2>
+      <p>The target sits 1.0 m ahead along World <code>+X</code>. Scrub heading <code>ψ</code> to see how body-frame pitch and roll invert.</p>
+      <div class="slider-row"><label for="s">Aircraft heading ψ <strong id="deg">+55°</strong></label><input id="s" type="range" min="-180" max="180" value="55"></div>
+      <div class="btn-row"><button data-p="0">0° aligned</button><button data-p="90">90° sideways</button><button data-p="180">180° reversed</button></div>
+      <div class="readout">
+        <div><span class="k">body_err_x (pitch):</span> <span id="ex" class="v-sage">+0.574 m</span></div>
+        <div><span class="k">body_err_y (roll): </span> <span id="ey" class="v-amber">−0.819 m</span></div>
+        <div id="hint" style="margin-top:6px;font-size:11.5px;color:#93968c"></div>
+      </div>
+    </div>
+  </div></div>
+</div><script>
+const s=document.getElementById('s'),fmt=n=>{const v=Math.abs(n)<5e-4?0:n;return(v>=0?'+':'−')+Math.abs(v).toFixed(3)};
+function upd(){const d=Number(s.value),r=d*Math.PI/180,ex=Math.cos(r),ey=-Math.sin(r),c=Math.cos(r),sn=Math.sin(r);
+document.getElementById('deg').textContent=(d>0?'+':'')+d+'°';
+document.getElementById('grp').setAttribute('transform',`translate(170 155) rotate(${-d})`);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),bx=document.getElementById('bx'),by=document.getElementById('by');
+let x=170+104*c,y=155-104*sn;
+if(Math.abs(sn)<.28){y-=16;bx.setAttribute('text-anchor',c>=0?'end':'start');x=c>=0?276:64}else{bx.setAttribute('text-anchor',c>.25?'start':c<-.25?'end':'middle');y+=sn>0?-6:14}
+bx.setAttribute('x',cl(x,14,366));bx.setAttribute('y',cl(y,20,296));
+let yx=170-82*sn,yy=155-82*c;by.setAttribute('text-anchor',-sn>.25?'start':-sn<-.25?'end':'middle');yy+=c>0?-6:14;
+by.setAttribute('x',cl(yx,14,366));by.setAttribute('y',cl(yy,20,296));
+const exEl=document.getElementById('ex');exEl.textContent=fmt(ex)+' m';exEl.className=ex>=-.05?'v-sage':'v-coral';
+document.getElementById('ey').textContent=fmt(ey)+' m';
+document.getElementById('hint').textContent=Math.abs(d)<=15?'Aligned: mostly forward pitch.':Math.abs(Math.abs(d)-180)<=15?'Reversed: wrong yaw sign pitches away from target!':d>15&&d<165?'Target sits to the drone\'s right (−body y).':'Target sits to the drone\'s left (+body y).'}
+s.addEventListener('input',upd);document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{s.value=b.dataset.p;upd()}));upd();
+</script></body></html>

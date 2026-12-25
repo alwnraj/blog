@@ -1,0 +1,21 @@
+{% set posts = collections.note | publishedPosts %}
+{% if posts.length > 0 %}
+<section class="post-list" aria-label="Published posts">
+  <h2>Posts</h2>
+  <ul class="post-list-items">
+    {% for post in posts %}
+      <li class="post-list-item">
+        <a class="post-list-link internal-link" href="{{ post.url }}">
+          <span class="post-list-title">{{ post.data.title or post.fileSlug }}</span>
+          {% if post.data.created %}
+            <time class="post-list-date" datetime="{{ post.data.created | isoDateShort }}">{{ post.data.created | formatPostDate }}</time>
+          {% endif %}
+        </a>
+        {% if post.data.description %}
+          <p class="post-list-desc">{{ post.data.description }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
