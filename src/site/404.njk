@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
         {% else %}
             <link href="/styles/style.css" rel="stylesheet">
         {%endif%}
-        <link href="/styles/custom-style.css" rel="stylesheet">
+        <link href="/styles/custom-style.css?v={{meta.buildDate|isoDate}}" rel="stylesheet">
     </head>
     <body class="theme-{{meta.baseTheme}} markdown-preview-view no-filetree has-navbar">
         <a class="skip-link" href="#main-content">Skip to content</a>
